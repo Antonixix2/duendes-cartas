@@ -2,7 +2,7 @@
 
 Juego de cartas por turnos para navegador, ambientado en el mundo de mi [Clicker de Duendes](https://github.com/Antonixix2/clicker-duendes). Tu duende se enfrenta a los enemigos del bosque con un mazo de cartas que gastan energía: atacar, protegerse, robar más cartas…
 
-**Jugar:** https://antonixix2.github.io/duendes-cartas/ *(en desarrollo)*
+**Jugar:** https://antonixix2.github.io/duendes-cartas/
 
 ## Cómo se juega
 
@@ -50,11 +50,11 @@ La lógica (`src/logica`) no toca el DOM: solo modifica el objeto `estado`. La i
 
 ## Hoja de ruta
 
-### Versión 0.1: un combate
-- [ ] Barajar y robar cartas
-- [ ] Jugar cartas (daño, escudo, robar, energía)
-- [ ] Turno del enemigo según su patrón
-- [ ] Victoria y derrota
+### Versión 0.1: un combate ✅
+- [x] Barajar y robar cartas
+- [x] Jugar cartas (daño, escudo, robar, energía)
+- [x] Turno del enemigo según su patrón
+- [x] Victoria y derrota
 
 ### Ideas para después
 - [ ] Varios combates seguidos, cada vez más difíciles

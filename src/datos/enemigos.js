@@ -12,11 +12,11 @@ export const ENEMIGOS = {
     id: 'troll_puente',
     nombre: 'Troll del puente',
     icono: '👹',
-    vidaMax: 40,
+    vidaMax: 80,
     patron: [
-      { tipo: 'ataque', valor: 8 },
-      { tipo: 'defensa', valor: 6 },
-      { tipo: 'ataque', valor: 12 },
+      { tipo: 'ataque', valor: 13 },
+      { tipo: 'defensa', valor: 10 },
+      { tipo: 'ataque', valor: 18 },
     ],
   },
 }
