@@ -1,5 +1,5 @@
-// Catálogo de cartas del juego.
-//
+// cartas y mazos
+
 // Cada carta es un objeto con:
 //   id      identificador único (texto, sin espacios)
 //   nombre  lo que se ve en la carta
@@ -14,6 +14,8 @@
 //             energia  energía que recuperas
 //
 // Son ejemplos: cambia los nombres, los números y añade las tuyas.
+
+//cartas base
 
 export const CARTAS = {
   zarpazo: {
@@ -61,12 +63,99 @@ export const CARTAS = {
     texto: 'Roba 2 cartas.',
     efecto: { robar: 2 },
   },
+
+  //  cartas recompensa
+  golpe_rapido: {
+    id: 'golpe_rapido',
+    nombre: 'Golpe rápido',
+    coste: 0,
+    tipo: 'ataque',
+    icono: '💨',
+    texto: 'Haz 4 de daño.',
+    efecto: { dano: 4 },
+  },
+  embestida: {
+    id: 'embestida',
+    nombre: 'Embestida',
+    coste: 1,
+    tipo: 'ataque',
+    icono: '🐗',
+    texto: 'Haz 9 de daño.',
+    efecto: { dano: 9 },
+  },
+  lluvia_pinas: {
+    id: 'lluvia_pinas',
+    nombre: 'Lluvia de piñas',
+    coste: 3,
+    tipo: 'ataque',
+    icono: '🌲',
+    texto: 'Haz 26 de daño.',
+    efecto: { dano: 26 },
+  },
+  nube_esporas: {
+    id: 'nube_esporas',
+    nombre: 'Nube de esporas',
+    coste: 2,
+    tipo: 'ataque',
+    icono: '🌫️',
+    texto: 'Haz 10 de daño. Gana 7 de escudo.',
+    efecto: { dano: 10, escudo: 7 },
+  },
+  corteza: {
+    id: 'corteza',
+    nombre: 'Piel de corteza',
+    coste: 1,
+    tipo: 'defensa',
+    icono: '🪵',
+    texto: 'Gana 8 de escudo.',
+    efecto: { escudo: 8 },
+  },
+  muro_raices: {
+    id: 'muro_raices',
+    nombre: 'Muro de raíces',
+    coste: 2,
+    tipo: 'defensa',
+    icono: '🌿',
+    texto: 'Gana 15 de escudo.',
+    efecto: { escudo: 15 },
+  },
+  ardilla_mensajera: {
+    id: 'ardilla_mensajera',
+    nombre: 'Ardilla mensajera',
+    coste: 1,
+    tipo: 'habilidad',
+    icono: '🐿️',
+    texto: 'Roba 3 cartas.',
+    efecto: { robar: 3 },
+  },
+  nectar_dorado: {
+    id: 'nectar_dorado',
+    nombre: 'Néctar dorado',
+    coste: 0,
+    tipo: 'habilidad',
+    icono: '🍯',
+    texto: 'Gana 2 de energía.',
+    efecto: { energia: 2 },
+  },
 }
 
-// Mazo con el que empieza el duende: lista de ids (se pueden repetir)
+// Mazo inicial, lista de ids
 export const MAZO_INICIAL = [
   'zarpazo', 'zarpazo', 'zarpazo', 'zarpazo',
   'seta_escudo', 'seta_escudo', 'seta_escudo', 'seta_escudo',
   'martillazo',
   'te_de_raices',
+]
+
+// Cartas de recompensa al acabar un combate
+export const RECOMPENSAS = [
+  'trampa_bellotas',
+  'golpe_rapido',
+  'embestida',
+  'lluvia_pinas',
+  'nube_esporas',
+  'corteza',
+  'muro_raices',
+  'ardilla_mensajera',
+  'nectar_dorado',
 ]

@@ -31,6 +31,7 @@ body {
 .mesa {
   display: grid;
   grid-template-areas:
+    "progreso progreso"
     "enemigo registro"
     "jugador registro"
     "mano mano"
@@ -300,7 +301,7 @@ body {
 
 @media (width <= 700px) {
   .mesa {
-    grid-template-areas: "enemigo" "jugador" "mano" "acciones" "registro";
+    grid-template-areas: "progreso" "enemigo" "jugador" "mano" "acciones" "registro";
     grid-template-columns: 1fr;
   }
 
@@ -308,4 +309,62 @@ body {
   .luchador__retrato { font-size: 3rem; }
   .pila { display: none; }
   .carta { width: 105px; height: 160px; }
+}
+
+/* ---------- recorrido ---------- */
+
+.progreso {
+  grid-area: progreso;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progreso__paso {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--suave);
+  background: var(--fondo-claro);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  opacity: 0.6;
+}
+
+.progreso__paso--actual {
+  color: var(--texto);
+  border-color: var(--oro);
+  opacity: 1;
+}
+
+.progreso__paso--vencido { opacity: 0.85; }
+
+.progreso__icono { font-size: 1.1rem; }
+
+/* ---------- recompensa ---------- */
+
+.final__caja--ancha { max-width: min(560px, 94vw); }
+
+.final__texto { color: var(--suave); }
+
+.mano--recompensa {
+  min-height: auto;
+  margin: 1.5rem 0;
+}
+
+.boton--secundario {
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borde);
+}
+
+.boton--secundario:hover { border-color: var(--oro); }
+
+@media (width <= 700px) {
+  .progreso__texto { display: none; }
 }

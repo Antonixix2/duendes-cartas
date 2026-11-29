@@ -16,6 +16,7 @@
 // ============================================================================
 
 export const CARTAS_POR_TURNO = 5
+export const LIMITE_MANO = 10
 
 // ----------------------------------------------------------------------------
 // Daño e intención del enemigo
@@ -61,9 +62,11 @@ export function barajar(lista) {
 
 // Pasa `cantidad` cartas del mazo a la mano, de una en una.
 // Se roba la de arriba (la última del array). Si el mazo se acaba, el
-// descarte se baraja y pasa a ser el mazo. Si no queda nada, se para.
+// descarte se baraja y pasa a ser el mazo. Se para si no queda nada que
+// robar o si la mano ya tiene el máximo de cartas.
 export function robar(estado, cantidad) {
   for (let i = 0; i < cantidad; i++) {
+    if (estado.mano.length >= LIMITE_MANO) return
     if (estado.mazo.length === 0) {
       if (estado.descarte.length === 0) return
       estado.mazo = barajar(estado.descarte)

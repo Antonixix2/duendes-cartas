@@ -1,8 +1,17 @@
 // Pinta en pantalla el estado de la partida. Solo lee el estado, nunca lo
 // modifica: la lógica está en src/logica/combate.js.
+import { CARTAS } from '../datos/cartas.js'
+import { ENEMIGOS } from '../datos/enemigos.js'
 import { intencionEnemigo, puedeJugar } from '../logica/combate.js'
 
 const $ = (id) => document.getElementById(id)
+
+// Nombre del enemigo con artículo: conArticulo(troll, 'al') → "al troll del puente"
+const ARTICULOS = { al: ['al', 'a la'], el: ['el', 'la'], un: ['un', 'una'] }
+export function conArticulo(enemigo, forma) {
+  const articulo = ARTICULOS[forma][enemigo.femenino ? 1 : 0]
+  return `${articulo} ${enemigo.nombre.toLowerCase()}`
+}
 
 function barraVida(luchador) {
   const porcentaje = Math.round((luchador.vida / luchador.vidaMax) * 100)
@@ -54,38 +63,80 @@ function pintarJugador(estado) {
     </div>`
 }
 
-function pintarMano(estado) {
-  $('mano').innerHTML = estado.mano.map((carta, indice) => {
-    const jugable = puedeJugar(estado, carta)
-    return `
-      <button class="carta carta--${carta.tipo}" type="button" data-indice="${indice}"
-              ${jugable ? '' : 'disabled'} aria-label="${carta.nombre}, coste ${carta.coste}: ${carta.texto}">
+// HTML de una carta. `atributos` son los data-* que necesite quien la pinte
+function htmlCarta(carta, atributos, habilitada = true) {
+  return `
+      <button class="carta carta--${carta.tipo}" type="button" ${atributos}
+              ${habilitada ? '' : 'disabled'} aria-label="${carta.nombre}, coste ${carta.coste}: ${carta.texto}">
         <span class="carta__coste">${carta.coste}</span>
         <span class="carta__nombre">${carta.nombre}</span>
         <span class="carta__icono">${carta.icono}</span>
         <span class="carta__texto">${carta.texto}</span>
       </button>`
+}
+
+function pintarMano(estado) {
+  $('mano').innerHTML = estado.mano
+    .map((carta, indice) => htmlCarta(carta, `data-indice="${indice}"`, puedeJugar(estado, carta)))
+    .join('')
+}
+
+// Fila con los enemigos del recorrido: vencidos, actual y por llegar
+function pintarProgreso(estado) {
+  $('progreso').innerHTML = estado.recorrido.map((id, i) => {
+    const vencido = i < estado.ronda || (i === estado.ronda && estado.fin === 'victoria')
+    const clase = vencido ? 'progreso__paso--vencido' : i === estado.ronda ? 'progreso__paso--actual' : ''
+    const enemigo = ENEMIGOS[id]
+    return `<li class="progreso__paso ${clase}" title="${enemigo.nombre}">
+      <span class="progreso__icono">${vencido ? '✔️' : enemigo.icono}</span>
+      <span class="progreso__texto">${i + 1}. ${enemigo.nombre}</span>
+    </li>`
   }).join('')
 }
 
+function pintarRecompensa(estado) {
+  $('recompensa').hidden = estado.fase !== 'recompensa'
+  if (estado.fase !== 'recompensa') return
+  $('recompensa-titulo').textContent = `¡Has vencido ${conArticulo(estado.enemigo, 'al')}!`
+  $('recompensa-texto').textContent =
+    `Elige una carta para tu mazo (ahora tiene ${estado.mazoCompleto.length}). Vida: ${estado.jugador.vida} / ${estado.jugador.vidaMax}.`
+  $('recompensa-cartas').innerHTML = estado.recompensas
+    .map((id) => htmlCarta(CARTAS[id], `data-id="${id}"`))
+    .join('')
+}
+
 function pintarFinal(estado) {
-  $('final').hidden = !estado.fin
-  if (!estado.fin) return
-  const victoria = estado.fin === 'victoria'
-  $('final-icono').textContent = victoria ? '🏆' : '💀'
-  $('final-titulo').textContent = victoria
-    ? `¡Has derrotado al ${estado.enemigo.nombre.toLowerCase()} en ${estado.turno} turnos!`
-    : `El ${estado.enemigo.nombre.toLowerCase()} te ha vencido`
+  const terminada = estado.fase === 'victoria' || estado.fase === 'derrota'
+  $('final').hidden = !terminada
+  if (!terminada) return
+
+  const total = estado.recorrido.length
+  if (estado.fase === 'victoria') {
+    $('final-icono').textContent = '🏆'
+    $('final-titulo').textContent = '¡Has limpiado el bosque!'
+    $('final-texto').textContent =
+      `Has vencido a los ${total} enemigos con ${estado.jugador.vida} de vida y un mazo de ${estado.mazoCompleto.length} cartas.`
+  } else {
+    $('final-icono').textContent = '💀'
+    $('final-titulo').textContent = `${capitalizar(conArticulo(estado.enemigo, 'el'))} te ha vencido`
+    $('final-texto').textContent = `Has llegado al combate ${estado.ronda + 1} de ${total}.`
+  }
 }
 
 export function pintar(estado) {
   pintarEnemigo(estado)
   pintarJugador(estado)
   pintarMano(estado)
+  pintarProgreso(estado)
+  pintarRecompensa(estado)
   pintarFinal(estado)
   $('num-mazo').textContent = estado.mazo.length
   $('num-descarte').textContent = estado.descarte.length
   $('btn-terminar').disabled = Boolean(estado.fin)
+}
+
+export function capitalizar(texto) {
+  return texto.charAt(0).toUpperCase() + texto.slice(1)
 }
 
 export function anotar(texto) {

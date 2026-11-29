@@ -1,15 +1,19 @@
-// Punto de entrada: crea la partida y conecta los botones con la lógica.
-import { crearEstado } from './logica/estado.js'
+// crear partida y unir botones
+import { crearPartida } from './logica/estado.js'
 import { iniciarCombate, intencionEnemigo, jugarCarta, terminarTurno } from './logica/combate.js'
-import { anotar, limpiarRegistro, mostrarAviso, pintar, sacudir } from './ui/render.js'
+import { actualizarFase, elegirRecompensa } from './logica/partida.js'
+import { CARTAS } from './datos/cartas.js'
+import { anotar, capitalizar, conArticulo, limpiarRegistro, mostrarAviso, pintar, sacudir } from './ui/render.js'
 
 let estado
 
-// Ejecuta una acción del juego. Si una función de combate.js aún no está
-// programada, en lugar de romperse enseña un aviso con cuál falta.
+// Ejecuta una acción del juego y vuelve a pintar. Si algo falla, en lugar de
+// dejar la pantalla rota enseña el error arriba.
 function accion(funcion) {
   try {
     funcion()
+    const curado = actualizarFase(estado)
+    if (curado > 0) anotar(`Descansas un momento y recuperas ${curado} de vida.`)
     mostrarAviso('')
   } catch (error) {
     mostrarAviso(error.message)
@@ -23,12 +27,16 @@ function accion(funcion) {
   }
 }
 
+function anunciarEnemigo() {
+  anotar(`¡${capitalizar(conArticulo(estado.enemigo, 'un'))} te corta el paso! (combate ${estado.ronda + 1} de ${estado.recorrido.length})`)
+}
+
 function nuevaPartida() {
-  estado = crearEstado()
+  estado = crearPartida()
   limpiarRegistro()
   accion(() => {
     iniciarCombate(estado)
-    anotar(`¡Un ${estado.enemigo.nombre.toLowerCase()} te corta el paso!`)
+    anunciarEnemigo()
   })
 }
 
@@ -52,7 +60,7 @@ document.getElementById('btn-terminar').addEventListener('click', () => {
     const vidaJugador = estado.jugador.vida
     terminarTurno(estado)
 
-    const nombre = estado.enemigo.nombre
+    const nombre = capitalizar(conArticulo(estado.enemigo, 'el'))
     if (intencion.tipo === 'ataque') {
       const dano = vidaJugador - estado.jugador.vida
       anotar(`${nombre} ataca con ${intencion.valor}: pierdes ${dano} de vida.`)
@@ -61,6 +69,25 @@ document.getElementById('btn-terminar').addEventListener('click', () => {
       anotar(`${nombre} se protege con ${intencion.valor} de escudo.`)
     }
     if (!estado.fin) anotar(`— Turno ${estado.turno} —`)
+  })
+})
+
+// Pantalla de recompensa: elegir una de las cartas o ninguna
+document.getElementById('recompensa-cartas').addEventListener('click', (evento) => {
+  const boton = evento.target.closest('.carta')
+  if (!boton) return
+  accion(() => {
+    const id = boton.dataset.id
+    elegirRecompensa(estado, id)
+    anotar(`${CARTAS[id].nombre} se une a tu mazo.`)
+    anunciarEnemigo()
+  })
+})
+
+document.getElementById('btn-saltar').addEventListener('click', () => {
+  accion(() => {
+    elegirRecompensa(estado, null)
+    anunciarEnemigo()
   })
 })
 
