@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>" />
+    <title>Cartas de Duendes</title>
+    <link rel="stylesheet" href="/src/estilos.css" />
+  </head>
+  <body>
+    <div id="aviso" class="aviso" role="alert" hidden></div>
+
+    <main class="mesa">
+      <section id="enemigo" class="luchador luchador--enemigo" aria-label="Enemigo"></section>
+
+      <ol id="registro" class="registro" aria-live="polite"></ol>
+
+      <section id="jugador" class="luchador luchador--jugador" aria-label="Tu duende"></section>
+
+      <section class="zona-mano">
+        <div class="pila" title="Cartas por robar">🂠 <span id="num-mazo">0</span></div>
+        <div id="mano" class="mano" aria-label="Tu mano"></div>
+        <div class="pila" title="Descarte">♻️ <span id="num-descarte">0</span></div>
+      </section>
+
+      <div class="acciones">
+        <button id="btn-terminar" class="boton boton--principal" type="button">Terminar turno</button>
+      </div>
+    </main>
+
+    <div id="final" class="final" hidden>
+      <div class="final__caja">
+        <p id="final-icono" class="final__icono"></p>
+        <h2 id="final-titulo"></h2>
+        <button id="btn-reiniciar" class="boton boton--principal" type="button">Jugar otra vez</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

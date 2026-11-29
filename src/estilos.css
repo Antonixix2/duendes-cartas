@@ -1,0 +1,311 @@
+:root {
+  --fondo: #14201a;
+  --fondo-claro: #1d2d24;
+  --panel: #22362b;
+  --borde: #3b5746;
+  --texto: #eef3e8;
+  --suave: #a9bba9;
+  --oro: #f2c14e;
+  --vida: #d9534f;
+  --vida-fondo: #3a2323;
+  --escudo: #6fa8dc;
+  --energia: #8fd16a;
+  --ataque: #b8463f;
+  --defensa: #3f78b8;
+  --habilidad: #4f9a58;
+  --radio: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(ellipse at top, #2a4434 0%, transparent 60%),
+    var(--fondo);
+}
+
+.mesa {
+  display: grid;
+  grid-template-areas:
+    "enemigo registro"
+    "jugador registro"
+    "mano mano"
+    "acciones acciones";
+  grid-template-columns: 1fr minmax(220px, 300px);
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+/* ---------- luchadores ---------- */
+
+.luchador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.luchador--enemigo { grid-area: enemigo; }
+.luchador--jugador { grid-area: jugador; }
+
+.luchador__retrato {
+  font-size: 4rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 40%));
+}
+
+.luchador__datos { flex: 1; min-width: 0; }
+
+.luchador__nombre {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.luchador__intencion { margin: 0.6rem 0 0; color: var(--suave); }
+
+.vida {
+  position: relative;
+  height: 1.4rem;
+  background: var(--vida-fondo);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.vida__relleno {
+  height: 100%;
+  background: linear-gradient(90deg, #b83b37, var(--vida));
+  transition: width 0.35s ease;
+}
+
+.vida__texto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 70%);
+}
+
+.escudo {
+  font-size: 0.9rem;
+  padding: 0.1rem 0.5rem;
+  background: rgb(111 168 220 / 20%);
+  border: 1px solid var(--escudo);
+  border-radius: 999px;
+}
+
+.intencion {
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.intencion--ataque { background: rgb(184 70 63 / 30%); color: #ffb4ad; }
+.intencion--defensa { background: rgb(63 120 184 / 30%); color: #b5d4ff; }
+
+.energia {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+  color: var(--suave);
+}
+
+.orbe {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--energia);
+}
+
+.orbe--llena {
+  background: var(--energia);
+  box-shadow: 0 0 8px var(--energia);
+}
+
+.golpe { animation: golpe 0.35s ease; }
+
+@keyframes golpe {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---------- registro ---------- */
+
+.registro {
+  grid-area: registro;
+  list-style: none;
+  margin: 0;
+  padding: 1rem;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  color: var(--suave);
+  background: var(--fondo-claro);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.registro li { padding: 0.25rem 0; border-bottom: 1px solid rgb(255 255 255 / 5%); }
+.registro li:first-child { color: var(--texto); }
+
+/* ---------- mano ---------- */
+
+.zona-mano {
+  grid-area: mano;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pila {
+  flex: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+  color: var(--suave);
+  background: var(--fondo-claro);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.mano {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 190px;
+}
+
+.carta {
+  --color: var(--habilidad);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 130px;
+  height: 180px;
+  padding: 0.75rem 0.6rem;
+  font: inherit;
+  color: var(--texto);
+  text-align: center;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color) 55%, #1a1a1a), #1b231e);
+  border: 2px solid var(--color);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+}
+
+.carta--ataque { --color: var(--ataque); }
+.carta--defensa { --color: var(--defensa); }
+.carta--habilidad { --color: var(--habilidad); }
+
+.carta:hover:not(:disabled),
+.carta:focus-visible:not(:disabled) {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 45%), 0 0 0 2px var(--oro);
+  outline: none;
+}
+
+.carta:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.carta__coste {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 800;
+  color: #10210f;
+  background: var(--energia);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 50%);
+}
+
+.carta__nombre { font-weight: 700; font-size: 0.95rem; }
+.carta__icono { font-size: 2.5rem; margin: auto 0; }
+.carta__texto { font-size: 0.8rem; color: var(--suave); min-height: 2.2em; }
+
+/* ---------- botones y avisos ---------- */
+
+.acciones { grid-area: acciones; display: flex; justify-content: center; }
+
+.boton {
+  padding: 0.75rem 1.75rem;
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.boton--principal {
+  color: #1d1600;
+  background: var(--oro);
+  box-shadow: 0 4px 0 #b88a1d;
+}
+
+.boton--principal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #b88a1d; }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.aviso {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #1d1600;
+  background: var(--oro);
+}
+
+.final {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 65%);
+}
+
+.final[hidden], .aviso[hidden] { display: none; }
+
+.final__caja {
+  padding: 2rem 2.5rem;
+  text-align: center;
+  background: var(--panel);
+  border: 2px solid var(--oro);
+  border-radius: var(--radio);
+}
+
+.final__icono { font-size: 4rem; margin: 0; }
+
+/* ---------- móvil ---------- */
+
+@media (width <= 700px) {
+  .mesa {
+    grid-template-areas: "enemigo" "jugador" "mano" "acciones" "registro";
+    grid-template-columns: 1fr;
+  }
+
+  .registro { max-height: 160px; }
+  .luchador__retrato { font-size: 3rem; }
+  .pila { display: none; }
+  .carta { width: 105px; height: 160px; }
+}
