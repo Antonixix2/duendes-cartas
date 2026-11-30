@@ -1,6 +1,6 @@
-# 🍄 Cartas de Duendes
+# Cartas de Duendes
 
-Juego de cartas por turnos para navegador, ambientado en el mundo de mi [Clicker de Duendes](https://github.com/Antonixix2/clicker-duendes). Tu duende cruza el bosque enfrentándose a cuatro enemigos seguidos, del lobo gris al dragón del roble, con un mazo de cartas que gastan energía y que mejora tras cada victoria.
+Juego de cartas por turnos para navegador parecido a slay the spire
 
 **Jugar:** https://antonixix2.github.io/duendes-cartas/
 
@@ -55,13 +55,13 @@ La dificultad está ajustada simulando miles de partidas con dos jugadores autom
 
 ## Hoja de ruta
 
-### Versión 0.1: un combate ✅
+### Versión 0.1: un combate 
 - [x] Barajar y robar cartas
 - [x] Jugar cartas (daño, escudo, robar, energía)
 - [x] Turno del enemigo según su patrón
 - [x] Victoria y derrota
 
-### Versión 0.2: una partida completa ✅
+### Versión 0.2: una partida completa 
 - [x] Cuatro combates seguidos, cada vez más difíciles
 - [x] Elegir una carta nueva tras cada victoria (8 cartas de recompensa nuevas)
 - [x] Más enemigos con patrones distintos
