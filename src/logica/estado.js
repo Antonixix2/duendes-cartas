@@ -4,7 +4,7 @@ import { ENEMIGOS, RECORRIDO } from '../datos/enemigos.js'
 // Crea el estado de una partida nueva. Todo el juego lee y modifica este objeto:
 //
 // {
-//   jugador: { nombre, icono, vida, vidaMax, escudo, energia, energiaMax },
+//   jugador: { nombre, icono, foto, vida, vidaMax, escudo, energia, energiaMax },
 //
 //   --- la partida (varios combates seguidos) ---
 //   recorrido:    [ids de los enemigos, en orden],
@@ -30,6 +30,7 @@ export function crearPartida(recorrido = RECORRIDO) {
     jugador: {
       nombre: 'Duende',
       icono: '🧝',
+      foto: 'retratos/duende_cara.jpg',
       vida: 50,
       vidaMax: 50,
       escudo: 0,
@@ -56,7 +57,7 @@ export function prepararCombate(estado, idEnemigo) {
     ...datosEnemigo,
     vida: datosEnemigo.vidaMax,
     escudo: 0,
-    paso: 0, // posición actual en su patrón de acciones
+    paso: 0, // posicion del patron de acciones
   }
   estado.mazo = [...estado.mazoCompleto]
   estado.mano = []

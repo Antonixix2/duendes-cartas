@@ -154,8 +154,7 @@ export function turnoEnemigo(estado) {
   comprobarFin(estado)
 }
 
-// Al pulsar "Terminar turno": la mano se descarta, juega el enemigo y, si la
-// partida sigue, empieza el siguiente turno del jugador.
+// descartas la mano y le toca al enemigo
 export function terminarTurno(estado) {
   estado.descarte.push(...estado.mano)
   estado.mano = []
@@ -168,7 +167,7 @@ export function terminarTurno(estado) {
 // Inicio
 // ----------------------------------------------------------------------------
 
-// Prepara el primer turno de la partida.
+// Prepara el primer turno
 export function iniciarCombate(estado) {
   estado.mazo = barajar(estado.mazo)
   empezarTurno(estado)

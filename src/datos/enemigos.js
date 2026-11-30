@@ -1,11 +1,12 @@
-// Enemigos del juego.
+// Enemigos
 //
-// patron: lo que hace el enemigo en cada turno, en orden. Cuando llega al
-// final vuelve a empezar. Cada acción puede tener:
+// patron ataques y defensas en bucle
 //   tipo    'ataque' | 'defensa'
-//   valor   cuánto daño hace o cuánto escudo gana
+//   valor   el daño o lo que quita
 //
-// femenino: true si el nombre va con "la"/"una" (para los textos)
+// femenino boleano para que diga la o una
+//
+// foto    retrato en public/retratos/ (si no está el archivo, se ve el icono)
 //
 // El jugador ve siempre la próxima acción ("intención") para poder planificar.
 
@@ -14,6 +15,7 @@ export const ENEMIGOS = {
     id: 'lobo_gris',
     nombre: 'Lobo gris',
     icono: '🐺',
+    foto: 'retratos/lobo_gris.jpg',
     vidaMax: 40,
     patron: [
       { tipo: 'ataque', valor: 7 },
@@ -25,6 +27,7 @@ export const ENEMIGOS = {
     id: 'troll_puente',
     nombre: 'Troll del puente',
     icono: '👹',
+    foto: 'retratos/troll_puente.jpg',
     vidaMax: 80,
     patron: [
       { tipo: 'ataque', valor: 13 },
@@ -37,6 +40,7 @@ export const ENEMIGOS = {
     nombre: 'Bruja del pantano',
     femenino: true,
     icono: '🧙‍♀️',
+    foto: 'retratos/bruja_pantano.jpg',
     vidaMax: 70,
     patron: [
       { tipo: 'defensa', valor: 12 },
@@ -49,6 +53,7 @@ export const ENEMIGOS = {
     id: 'dragon_roble',
     nombre: 'Dragón del roble',
     icono: '🐉',
+    foto: 'retratos/dragon_roble.jpg',
     vidaMax: 100,
     patron: [
       { tipo: 'ataque', valor: 11 },
@@ -59,5 +64,5 @@ export const ENEMIGOS = {
   },
 }
 
-// Orden de los combates de una partida, del más fácil al jefe final
+// Orden de los combates izquierda a derecha
 export const RECORRIDO = ['lobo_gris', 'troll_puente', 'bruja_pantano', 'dragon_roble']

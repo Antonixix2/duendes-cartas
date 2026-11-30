@@ -35,11 +35,23 @@ function textoIntencion(accion) {
     : `<span class="intencion intencion--defensa" title="Se va a proteger">🛡️ ${accion.valor}</span>`
 }
 
+// Foto del luchador; si no tiene o el archivo no carga, se queda el emoji.
+// `clase` permite reutilizarlo en tamaños distintos (retrato grande, recorrido…)
+function retrato(luchador, clase = 'luchador__retrato') {
+  const foto = luchador.foto
+    ? `<img class="retrato__foto" src="${import.meta.env.BASE_URL}${luchador.foto}" alt=""
+            onerror="this.parentElement.classList.remove('retrato--con-foto')">`
+    : ''
+  return `<div class="${clase} ${foto ? 'retrato--con-foto' : ''}">
+      ${foto}<span class="retrato__icono">${luchador.icono}</span>
+    </div>`
+}
+
 function pintarEnemigo(estado) {
   const enemigo = estado.enemigo
   const intencion = estado.fin ? null : intencionEnemigo(estado)
   $('enemigo').innerHTML = `
-    <div class="luchador__retrato">${enemigo.icono}</div>
+    ${retrato(enemigo)}
     <div class="luchador__datos">
       <h2 class="luchador__nombre">${enemigo.nombre} ${escudo(enemigo)}</h2>
       ${barraVida(enemigo)}
@@ -53,7 +65,7 @@ function pintarJugador(estado) {
     `<span class="orbe ${i < jugador.energia ? 'orbe--llena' : ''}"></span>`).join('')
 
   $('jugador').innerHTML = `
-    <div class="luchador__retrato">${jugador.icono}</div>
+    ${retrato(jugador)}
     <div class="luchador__datos">
       <h2 class="luchador__nombre">${jugador.nombre} ${escudo(jugador)}</h2>
       ${barraVida(jugador)}
@@ -88,7 +100,7 @@ function pintarProgreso(estado) {
     const clase = vencido ? 'progreso__paso--vencido' : i === estado.ronda ? 'progreso__paso--actual' : ''
     const enemigo = ENEMIGOS[id]
     return `<li class="progreso__paso ${clase}" title="${enemigo.nombre}">
-      <span class="progreso__icono">${vencido ? '✔️' : enemigo.icono}</span>
+      ${vencido ? '<span class="progreso__icono">✔️</span>' : retrato(enemigo, 'progreso__icono')}
       <span class="progreso__texto">${i + 1}. ${enemigo.nombre}</span>
     </li>`
   }).join('')

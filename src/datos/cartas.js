@@ -1,6 +1,6 @@
 // cartas y mazos
-
-// Cada carta es un objeto con:
+//
+// las cartas son objetos
 //   id      identificador único (texto, sin espacios)
 //   nombre  lo que se ve en la carta
 //   coste   energía que cuesta jugarla

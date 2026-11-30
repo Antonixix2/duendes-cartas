@@ -368,3 +368,43 @@ body {
 @media (width <= 700px) {
   .progreso__texto { display: none; }
 }
+
+/* ---------- retratos con foto ---------- */
+
+/* Sin foto (o si no carga) se ve el emoji; con foto, la imagen recortada */
+.retrato__foto { display: none; }
+
+.retrato--con-foto .retrato__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%; /* las caras suelen estar arriba */
+  border-radius: inherit;
+}
+
+.retrato--con-foto .retrato__icono { display: none; }
+
+.luchador__retrato.retrato--con-foto {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 40%);
+}
+
+.luchador--enemigo .luchador__retrato.retrato--con-foto { border-color: var(--ataque); }
+.luchador--jugador .luchador__retrato.retrato--con-foto { border-color: var(--energia); }
+
+.progreso__icono.retrato--con-foto {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+@media (width <= 700px) {
+  .luchador__retrato.retrato--con-foto { width: 4.5rem; height: 4.5rem; }
+}
