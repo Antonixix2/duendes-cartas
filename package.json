@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "iconos": "node scripts/iconos.js"
   },
   "devDependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }

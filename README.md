@@ -18,6 +18,7 @@ Juego de cartas por turnos para navegador parecido a slay the spire
 - [Vite](https://vite.dev/) para el desarrollo y la compilación.
 - [Vitest](https://vitest.dev/) para los tests de la lógica del combate.
 - GitHub Actions y GitHub Pages para publicarlo.
+- Iconos de [game-icons.net](https://game-icons.net) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), de Lorc, Delapouite y otros autores. Para añadir uno, pon su nombre en `scripts/iconos.js` y ejecuta `npm run iconos`.
 
 ## Cómo ejecutarlo
 
@@ -41,7 +42,8 @@ src/
 │   ├── combate.js    Reglas del combate: robar, jugar cartas, turnos…
 │   └── partida.js    Encadena los combates: curación y recompensas
 ├── ui/
-│   └── render.js     Pinta el estado en pantalla
+│   ├── render.js     Pinta el estado en pantalla
+│   └── iconos.js     Iconos SVG que usa el juego (generado)
 ├── main.js           Conecta los botones con la lógica
 └── estilos.css
 tests/

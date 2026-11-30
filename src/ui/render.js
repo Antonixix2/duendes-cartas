@@ -3,8 +3,18 @@
 import { CARTAS } from '../datos/cartas.js'
 import { ENEMIGOS } from '../datos/enemigos.js'
 import { intencionEnemigo, puedeJugar } from '../logica/combate.js'
+import { ICONOS } from './iconos.js'
 
 const $ = (id) => document.getElementById(id)
+
+// SVG de game-icons por su nombre. Si no está en ICONOS (por ejemplo un emoji),
+// devuelve el texto tal cual.
+export function icono(nombre) {
+  const cuerpo = ICONOS[nombre]
+  return cuerpo
+    ? `<svg class="icono" viewBox="0 0 512 512" aria-hidden="true">${cuerpo}</svg>`
+    : nombre
+}
 
 // Nombre del enemigo con artículo: conArticulo(troll, 'al') → "al troll del puente"
 const ARTICULOS = { al: ['al', 'a la'], el: ['el', 'la'], un: ['un', 'una'] }
@@ -24,15 +34,15 @@ function barraVida(luchador) {
 
 function escudo(luchador) {
   return luchador.escudo > 0
-    ? `<span class="escudo" title="Escudo">🛡️ ${luchador.escudo}</span>`
+    ? `<span class="escudo" title="Escudo">${icono('checked-shield')} ${luchador.escudo}</span>`
     : ''
 }
 
 function textoIntencion(accion) {
   if (!accion) return ''
   return accion.tipo === 'ataque'
-    ? `<span class="intencion intencion--ataque" title="Va a atacar">⚔️ ${accion.valor}</span>`
-    : `<span class="intencion intencion--defensa" title="Se va a proteger">🛡️ ${accion.valor}</span>`
+    ? `<span class="intencion intencion--ataque" title="Va a atacar">${icono('crossed-swords')} ${accion.valor}</span>`
+    : `<span class="intencion intencion--defensa" title="Se va a proteger">${icono('checked-shield')} ${accion.valor}</span>`
 }
 
 // Foto del luchador; si no tiene o el archivo no carga, se queda el emoji.
@@ -82,7 +92,7 @@ function htmlCarta(carta, atributos, habilitada = true) {
               ${habilitada ? '' : 'disabled'} aria-label="${carta.nombre}, coste ${carta.coste}: ${carta.texto}">
         <span class="carta__coste">${carta.coste}</span>
         <span class="carta__nombre">${carta.nombre}</span>
-        <span class="carta__icono">${carta.icono}</span>
+        <span class="carta__icono">${icono(carta.icono)}</span>
         <span class="carta__texto">${carta.texto}</span>
       </button>`
 }

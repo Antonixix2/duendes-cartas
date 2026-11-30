@@ -408,3 +408,25 @@ body {
 @media (width <= 700px) {
   .luchador__retrato.retrato--con-foto { width: 4.5rem; height: 4.5rem; }
 }
+
+/* ---------- iconos de game-icons ---------- */
+
+/* Toman el tamaño del texto y el color de quien los contiene */
+.icono {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+  vertical-align: -0.2em;
+}
+
+.carta__icono {
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--color) 35%, white);
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 50%));
+}
+
+.carta__icono .icono { width: 3.6rem; height: 3.6rem; }
+
+.escudo, .intencion { display: inline-flex; align-items: center; gap: 0.3rem; }
+.escudo { color: #cfe2f7; }
